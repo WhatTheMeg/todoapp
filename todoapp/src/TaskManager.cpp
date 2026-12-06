@@ -1,12 +1,18 @@
 #include "TaskManager.h"
 
+using namespace Core;
+
 void TaskManager::addTask(Task& task) {
 	task.setId(nextId++);
 	tasks.push_back(task);
 }
 
+const std::vector<Task> TaskManager::getTasks() {
+    return tasks;
+}
+
 void TaskManager::setTaskDoneStatus(int id, bool opt) {
-	Task* task = findTask(id);
+	Task* task = findTaskById(id);
 	if (task == nullptr) {
 		return;
 	}
@@ -14,14 +20,18 @@ void TaskManager::setTaskDoneStatus(int id, bool opt) {
 }
 
 auto TaskManager::findTaskIt(int id) {
-	std::find_if(tasks.begin(), tasks.end(), [id](auto task) {
+    auto foundit = std::find_if(tasks.begin(), tasks.end(), [id](auto task) {
 		return task.getId() == id;
-		});
-	std::cerr << "No task exists with id " << id << '\n';
-	return tasks.end();
+    });
+
+    if (foundit == tasks.end()){
+        std::cerr << "No task exists with id " << id << '\n';
+    }
+
+    return foundit;
 }
 
-Task* TaskManager::findTask(int id) {
+Task* TaskManager::findTaskById(int id) {
 	auto it = findTaskIt(id);
 	if (it != tasks.end()) {
 		return &(*it);

@@ -2,6 +2,8 @@
 #include <string>
 #include <iostream>
 
+namespace Core {
+
 class Task {
 private:
 	int id;
@@ -25,17 +27,19 @@ public:
 	/// <param name="id">permanent Task id that you want to set</param>
 	void setId(int id);
 
-	int getPriority();
+    const int getPriority();
 	void setPriority(int p);
 
-	std::string getName();
+    const std::string getName();
 	void setName(std::string name);
 
-	std::string getDescription();
+    const std::string getDescription();
 	void setDescription(std::string description);
 
 	void display();
 
-	bool getIsDone();
+    const bool getIsDone();
 	void setDone(bool opt);
 };
+
+}
