@@ -2,7 +2,7 @@
 #define ADDTASK_H
 
 #include <QWidget>
-#include "TaskManager.h"
+#include "Task.h"
 
 namespace Ui {
 class AddTask;
@@ -13,15 +13,17 @@ class AddTask : public QWidget
     Q_OBJECT
 
 public:
-    explicit AddTask(Core::TaskManager* TaskManager, QWidget *parent = nullptr);
+    explicit AddTask(QWidget *parent = nullptr);
     ~AddTask();
 
 private slots:
     void onAddButtonClicked();
 
+signals:
+    void taskCreated(Core::Task task);
+
 private:
     Ui::AddTask *ui;
-    Core::TaskManager* taskmanager = nullptr;
 };
 
 #endif // ADDTASK_H

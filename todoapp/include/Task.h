@@ -1,6 +1,5 @@
 #pragma once
 #include <string>
-#include <iostream>
 
 namespace Core {
 
@@ -13,13 +12,13 @@ private:
 	std::string description;
 
 public:
-	Task(std::string name, std::string description);
+    Task(std::string name, std::string description, int priority = 0, bool isDone = false);
 
 	/// <summary>
 	/// Each Task object has a permanent id which has to be in order to remove, modify tasks
 	/// </summary>
 	/// <returns>permanent task id</returns>
-	int getId();
+    const int getId();
 
 	/// <summary>
 	/// Sets a permanent id to a task

@@ -28,5 +28,6 @@ private:
     Core::TaskManager taskmanager;
 
     void populateList();
+    void addTaskRow(Core::Task& task);
 };
 #endif // MAINWINDOW_H

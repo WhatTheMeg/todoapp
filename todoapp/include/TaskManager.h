@@ -1,7 +1,6 @@
 #pragma once
 #include "Task.h"
 #include <vector>
-#include <algorithm>
 
 namespace Core {
 
@@ -19,7 +18,7 @@ private:
     auto findTaskIt(int id);
 public:
     void addTask(Task& task);
-    const std::vector<Task> getTasks();
+    std::vector<Task> getTasks();
 
     /// <summary>
     /// First uses private method findTask, checks if it's null and then sets Task's isDone to opt
@@ -31,6 +30,9 @@ public:
     Task* findTaskById(int id);
     void removeTask(int id);
     void showTasks();
+
+    void writeTasks();
+    void loadTasks();
 };
 
 }

@@ -1,4 +1,7 @@
 #include "TaskManager.h"
+#include <iostream>
+#include <fstream>
+#include <algorithm>
 
 using namespace Core;
 
@@ -7,7 +10,7 @@ void TaskManager::addTask(Task& task) {
 	tasks.push_back(task);
 }
 
-const std::vector<Task> TaskManager::getTasks() {
+std::vector<Task> TaskManager::getTasks() {
     return tasks;
 }
 
@@ -50,4 +53,39 @@ void TaskManager::showTasks() {
 	for (Task& task : tasks) {
 		task.display();
 	}
+}
+
+void TaskManager::writeTasks() {
+    std::ofstream dataFile("data.txt");
+
+    for(Task& task : tasks) {
+        dataFile << task.getName() << '\n';
+        dataFile << task.getDescription() << '\n';
+        dataFile << task.getPriority() << '\n';
+        dataFile << task.getIsDone() << '\n';
+    }
+
+    dataFile.close();
+}
+
+void TaskManager::loadTasks() {
+    std::ifstream dataFile("data.txt");
+    std::string name;
+    std::string description;
+    std::string priorityStr;
+    std::string isDoneStr;
+    int priority;
+    bool isDone;
+
+    while(std::getline(dataFile, name)) {
+        std::getline(dataFile, description);
+        std::getline(dataFile, priorityStr);
+        std::getline(dataFile, isDoneStr);
+        priority = std::stoi(priorityStr);
+        isDone = (std::stoi(isDoneStr) != 0);
+        Task task {name, description, priority, isDone};
+        addTask(task);
+    }
+
+    dataFile.close();
 }

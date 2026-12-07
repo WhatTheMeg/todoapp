@@ -2,10 +2,9 @@
 #include "ui_AddTask.h"
 #include <QMessageBox>
 
-AddTask::AddTask(Core::TaskManager* TaskManager, QWidget *parent)
+AddTask::AddTask(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::AddTask)
-    , taskmanager(TaskManager)
 {
     ui->setupUi(this);
     connect(ui->AddButton, &QPushButton::clicked, this, &AddTask::onAddButtonClicked);
@@ -20,8 +19,19 @@ void AddTask::onAddButtonClicked()
 {
     std::string name = ui->nameEdit->text().toStdString();
     std::string description = ui->descEdit->toPlainText().toStdString();
-    Core::Task task {name, description};
-    taskmanager->addTask(task);
+    int priority = ui->comboBox->currentIndex();
+
+    if(name.empty()) {
+        QMessageBox::critical(
+            this,
+            tr("Failure"),
+            tr("Can't add an empty task!")
+        );
+        return;
+    }
+
+    Core::Task task {name, description, priority};
+    emit taskCreated(task);
 
     QMessageBox::information(
         this,

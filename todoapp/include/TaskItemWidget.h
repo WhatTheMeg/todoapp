@@ -12,8 +12,11 @@ class TaskItemWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit TaskItemWidget(Core::Task task, QWidget *parent = nullptr);
-    ~TaskItemWidget();
+    explicit TaskItemWidget(Core::Task& task, QWidget *parent = nullptr);
+
+signals:
+    void toggledDone(int taskId, bool isDone);
+    void deleteBtnPressed(int taskId);
 
 private:
     int id;
@@ -23,7 +26,7 @@ private:
     QLabel* descLabel;
     QPushButton* deleteBtn;
 
-    void updateFont();
+    void setStrikeOut(bool option);
 };
 
 #endif // TASKITEMWIDGET_H

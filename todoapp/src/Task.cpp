@@ -1,16 +1,17 @@
 #include "Task.h"
+#include <iostream>
 
 using namespace Core;
 
-Task::Task(std::string name, std::string description) {
+Task::Task(std::string name, std::string description, int priority, bool isDone) {
 	this->id = 0;
-	this->priority = 0;
-	this->isDone = false;
+    this->priority = priority;
+    this->isDone = isDone;
 	this->name = name;
 	this->description = description;
 }
 
-int Task::getId() { return id; }
+const int Task::getId() { return id; }
 void Task::setId(int id) { this->id = id; }
 
 const int Task::getPriority() { return priority; }

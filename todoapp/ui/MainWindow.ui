@@ -17,8 +17,8 @@
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
-      <x>310</x>
-      <y>250</y>
+      <x>690</x>
+      <y>520</y>
       <width>90</width>
       <height>29</height>
      </rect>
@@ -30,8 +30,8 @@
    <widget class="QCheckBox" name="checkBox">
     <property name="geometry">
      <rect>
-      <x>140</x>
-      <y>340</y>
+      <x>590</x>
+      <y>520</y>
       <width>92</width>
       <height>25</height>
      </rect>
@@ -41,12 +41,15 @@
     </property>
    </widget>
    <widget class="QListWidget" name="listWidget">
+    <property name="enabled">
+     <bool>true</bool>
+    </property>
     <property name="geometry">
      <rect>
-      <x>440</x>
-      <y>320</y>
-      <width>256</width>
-      <height>192</height>
+      <x>120</x>
+      <y>20</y>
+      <width>551</width>
+      <height>491</height>
      </rect>
     </property>
    </widget>
